@@ -1,0 +1,19 @@
+# Accept input from the user
+total_working_days = int(input("Enter total number of working days: "))
+total_absent_days = int(input("Enter total number of days absent: "))
+
+# Calculate attended days
+total_attended_days = total_working_days - total_absent_days
+
+# Avoid division by zero
+if total_working_days > 0:
+    percentage = (total_attended_days / total_working_days) * 100
+    print("Attendance Percentage:", percentage, "%")
+
+    # Check eligibility
+    if percentage < 75:
+        print("Student is NOT allowed to sit in the exam.")
+    else:
+        print("Student is allowed to sit in the exam.")
+else:
+    print("Total working days cannot be zero.")
